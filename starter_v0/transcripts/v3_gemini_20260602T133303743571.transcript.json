@@ -1,0 +1,50 @@
+{
+  "transcript_id": "v3_gemini_20260602T133303743571",
+  "version": "v3",
+  "artifact_version": "v3+p5fb520395e98+tac39d0812732",
+  "prompt_hash": "5fb520395e987781867c5331d9e30475b7bbe02ff6502658117cc45692add106",
+  "tools_hash": "ac39d0812732f3a5f70a0e77cae6bac9ea16c1dcb2c886dcbb232a7a386eeab5",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "system_prompt": "D:\\CongViec\\AI\\day 4\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\CongViec\\AI\\day 4\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-06-02T13:33:03",
+  "updated_at": "2026-06-02T13:33:15",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-06-02T13:33:03",
+      "user": "Tin AI hom nay co gi noi bat?",
+      "status": "provider_error",
+      "assistant_text": null,
+      "rounds": [],
+      "tool_events": [],
+      "error": "UnicodeEncodeError: 'charmap' codec can't encode character '\\U0001f527' in position 0: character maps to <undefined>",
+      "ended_at": "2026-06-02T13:33:08"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-06-02T13:33:08",
+      "user": "Tom tat bai nay ho minh",
+      "status": "provider_error",
+      "assistant_text": null,
+      "rounds": [],
+      "tool_events": [],
+      "error": "UnicodeEncodeError: 'charmap' codec can't encode character '\\U0001f527' in position 0: character maps to <undefined>",
+      "ended_at": "2026-06-02T13:33:12"
+    },
+    {
+      "turn_index": 3,
+      "started_at": "2026-06-02T13:33:12",
+      "user": "Dang ban tin nay len Telegram giup minh",
+      "status": "provider_error",
+      "assistant_text": null,
+      "rounds": [],
+      "tool_events": [],
+      "error": "UnicodeEncodeError: 'charmap' codec can't encode character '\\U0001f527' in position 0: character maps to <undefined>",
+      "ended_at": "2026-06-02T13:33:15"
+    }
+  ]
+}

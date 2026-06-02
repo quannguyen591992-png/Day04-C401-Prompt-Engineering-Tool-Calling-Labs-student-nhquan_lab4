@@ -1,0 +1,305 @@
+{
+  "transcript_id": "v3_gemini_20260602T142942673198",
+  "version": "v3",
+  "artifact_version": "v3+p5fb520395e98+tac39d0812732",
+  "prompt_hash": "5fb520395e987781867c5331d9e30475b7bbe02ff6502658117cc45692add106",
+  "tools_hash": "ac39d0812732f3a5f70a0e77cae6bac9ea16c1dcb2c886dcbb232a7a386eeab5",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "system_prompt": "D:\\CongViec\\AI\\day 4\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\CongViec\\AI\\day 4\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-06-02T14:29:42",
+  "updated_at": "2026-06-02T14:30:29",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-06-02T14:30:08",
+      "user": "tin ai hôm nay có gì nổi bật",
+      "status": "answered",
+      "assistant_text": "Dưới đây là tổng hợp các tin tức nổi bật về trí tuệ nhân tạo (AI) trong ngày hôm nay:\n\n### **Quảng cáo & Truyền thông**\n* **AI dự kiến thúc đẩy 18 tỷ bảng Anh chi tiêu quảng cáo số tại Anh vào năm 2030:** IAB UK dự báo AI sẽ thúc đẩy 1/3 chi tiêu quảng cáo kỹ thuật số của Anh vào năm 2030 (khoảng 18 tỷ bảng Anh) khi các nhà quảng cáo thích ứng với những thay đổi trong tìm kiếm, nội dung và mua bán truyền thông. — [marketingweek.com](https://www.marketingweek.com/iab-uk-ai-ad-spend/)\n\n### **Doanh nghiệp & Hiệu quả đầu tư**\n* **Hiệu quả thực tế của AI chưa đạt kỳ vọng của doanh nghiệp:** Báo cáo từ Bain & Company cho thấy khoảng cách giữa chi tiêu cho AI và hiệu quả năng suất thực tế đang khiến các giám đốc lo ngại. 40% doanh nghiệp theo dõi chi tiêu ghi nhận mức tiết kiệm chi phí dưới 10% từ các sáng kiến AI, dù trước đó kỳ vọng tiết kiệm tới 20%. Tuy nhiên, 90% doanh nghiệp vẫn có kế hoạch tăng ngân sách AI vào năm tới. — [pitchbook.com](https://pitchbook.com/news/articles/40-of-executives-thought-ai-could-save-up-to-20-it-didnt-deliver)\n* **Vấn đề dữ liệu là rào cản lớn nhất:** Bain & Company chỉ ra lý do hàng đầu khiến các chương trình AI kém hiệu quả là do doanh nghiệp không thể truy cập dữ liệu của chính họ một cách đáng tin cậy, dù đã đầu tư hàng trăm tỷ USD vào hiện đại hóa dữ liệu. Lời khuyên đưa ra là doanh nghiệp nên bắt đầu với những dữ liệu sẵn có thay vì chờ đợi cấu trúc hóa toàn bộ dữ liệu. — [insurancejournal.com](https://www.insurancejournal.com/news/national/2026/06/01/871951.htm)\n\n### **Tin tức Công nghệ & IPO**\n* **Anthropic nộp đơn IPO bom tấn & Nvidia ra mắt mô hình robot mới:** Anthropic đã nộp đơn xin phát hành cổ phiếu lần đầu ra công chúng (IPO) bom tấn. Trong khi đó, Nvidia ra mắt mô hình giả lập thế giới mới cho robot và nền tảng thiết kế cho các nhà phát triển robot. Ngoài ra, nhóm an toàn AI \"Americans for Responsible Innovation\" đã tung chiến dịch quảng cáo chỉ trích Hạ nghị sĩ Lori Trahan liên quan đến các nỗ lực lập pháp về AI. — [washingtonpost.com](https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/06/01/ai-tech-brief-exclusive-ai-ad-campaigns-slam-trahan/)\n\n### **Ứng dụng Ngành nghề**\n* **AI đang tái định hình ngành du lịch:** Báo cáo mới từ Skift cho thấy công nghệ du lịch đang được tái cấu trúc theo thời gian thực nhờ AI, định hình lại cách khám phá, đặt chỗ và quản lý các chuyến đi thông qua các trợ lý AI và trải nghiệm tự trị (agentic). — [skift.com](https://skift.com/insights/the-ai-rebuild-of-travel/)",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "topic": "news",
+                "timeframe": "day",
+                "query": "AI"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "topic": "news",
+                "timeframe": "day",
+                "query": "AI"
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "AI",
+                "topic": "news",
+                "timeframe": "day",
+                "items": [
+                  {
+                    "title": "AI expected to drive £18bn of UK digital ad spend by 2030 - Marketing Week",
+                    "url": "https://www.marketingweek.com/iab-uk-ai-ad-spend/",
+                    "source": "marketingweek.com",
+                    "summary": "# AI expected to drive £18bn of UK digital ad spend by 2030. IAB UK forecasts AI will drive one-third of UK digital ad spend by 2030 as advertisers adapt to changes in search, content and media buying. One-third (32%) of UK digital ad spend, equivalent to around £18bn, will be AI-driven by 2030, according to new forecasts from IAB UK. According to ‘The State of AI in Advertising: Charting the Shift from Automation to Autonomy, ‘ AI is expected to influence ad spend across four key areas– content creation, zero-click search, agentic trading and agentic commerce. To estimate the likely scale of change, IAB UK developed a series of ‘AI overlays’ that estimate the proportion of media spend by channel that is ‘AI-driven’, defined as a media buying and delivery decision made by an AI-powered algorithm. IAB UK forecasts most of the growth will come from the adoption of AI buying tools in search, such as Google’s AI Max and PMax; social, including Meta’s Advantage+; and display advertising through agentic programmatic buying.",
+                    "score": 0.3331999
+                  },
+                  {
+                    "title": "40% of executives thought AI could save up to 20%. It didn’t deliver. - PitchBook",
+                    "url": "https://pitchbook.com/news/articles/40-of-executives-thought-ai-could-save-up-to-20-it-didnt-deliver",
+                    "source": "pitchbook.com",
+                    "summary": "## The gap between AI spending and productivity gains “should be making executives uncomfortable,” a Bain report found. Corporates are beefing up their AI budgets but seeing lackluster productivity gains, according to the latest Bain & Company report. Bain’s Automation and AI Pathfinder Survey 2026, which had 951 respondents, found that 40% of the companies that tracked their spending recorded cost savings of less than 10% from their AI initiatives. Still, 90% of those surveyed whose AI investments underdelivered plan to increase their AI budgets next year. As compute and usage costs have risen dramatically, executives and shareholders are taking a closer look at the returns that those investments have brought so far. A PitchBook analysis of 186 AI-related questions on B2C earnings calls found that 90% were probing and investigative in tone, and that ROI and financial returns have overtaken product roadmaps as the dominant focus. Employees’ use of AI tools can range from coding assistants to AI-generated research to organizing unstructured databases.",
+                    "score": 0.26990628
+                  },
+                  {
+                    "title": "AI & Tech Brief: Exclusive | AI ad campaigns slam Trahan - The Washington Post",
+                    "url": "https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/06/01/ai-tech-brief-exclusive-ai-ad-campaigns-slam-trahan/",
+                    "source": "washingtonpost.com",
+                    "summary": "AI & Tech Brief from WP Intelligence. # AI & Tech Brief: Exclusive | AI ad campaigns slam Trahan. Plus, Anthropic files for a blockbuster initial public offering. Make us preferred on Google. Sign up here to get this newsletter in your inbox. * **Exclusive:** AI safety group Americans for Responsible Innovation rolls out a six-figure ad campaign this week attacking Rep. Lori Trahan (D-Massachusetts), arguing that she’s “taking the side” of AI oligarchs in her bipartisan legislative efforts. * The AI safety community doesn’t want to hand power of AI regulation to President Donald Trump’s administration now that states are passing more rigorous AI laws — and the California and New York attorneys general are challenging big AI companies. * Nvidia is rolling out a new “world model” simulator for robots and a new design platform for robot developers. In doing so, the company is running the same business playbook it did to become so dominant in the chip market.",
+                    "score": 0.23527569
+                  },
+                  {
+                    "title": "AI Savings Misses ‘Should Be Making Executives Uncomfortable,’ Bain Says - Insurance Journal",
+                    "url": "https://www.insurancejournal.com/news/national/2026/06/01/871951.htm",
+                    "source": "insurancejournal.com",
+                    "summary": "The missed targets “should be making executives uncomfortable,” especially since many of them are approving increased spending for artificial intelligence on the basis of expected savings, the consulting firm said in a report shared exclusively with Bloomberg News. While some companies are funding fresh investment in generative and agentic AI with realized savings, the largest share (44%) cited targeted savings among their top sources of funding for the next wave of outlays, according to the report. “Despite a decade of investments in data modernization running well into hundreds of billions of dollars globally, the No. 1 reason AI programs underperform is that companies cannot reliably get access to their own data,” Bain said. Its prescription: Instead of waiting to structure all of their data to make it ingestible by AI, companies should start with what’s available to feed into the models — and then use AI to help sort out how to structure the rest.",
+                    "score": 0.22715242
+                  },
+                  {
+                    "title": "New Report: The AI Rebuild of Travel - Skift",
+                    "url": "https://skift.com/insights/the-ai-rebuild-of-travel/",
+                    "source": "skift.com",
+                    "summary": "# New Report: The AI Rebuild of Travel. Travel technology is being rebuilt in real time as AI begins to shape how trips are discovered, booked, and managed. And systems built for websites and manual workflows are struggling to keep pace with a more connected, autonomous future. What once operated as a predictable digital journey is becoming an AI-mediated ecosystem powered by real-time data, interoperability, and increasingly intelligent systems. Skift Studio spoke with 10 senior technology, product, and digital leaders across airlines, hospitality companies, travel platforms, and technology providers to understand how the industry is preparing. One thing is clear: the next era of travel will be defined by infrastructure as much as interface. **Download the report to learn:**. * How AI assistants and agentic experiences are reshaping travel discovery and booking. * Why trust, governance, and identity are becoming central to AI-powered travel. * How airlines, hotels, and platforms are preparing for a more autonomous future.",
+                    "score": 0.20429464
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "format",
+              "args": {
+                "template": "daily_ai_vn",
+                "headline": "Tin tức AI nổi bật hôm nay",
+                "items": [
+                  {
+                    "source": "marketingweek.com",
+                    "title": "AI dự kiến thúc đẩy 18 tỷ bảng Anh chi tiêu quảng cáo số tại Anh vào năm 2030",
+                    "url": "https://www.marketingweek.com/iab-uk-ai-ad-spend/",
+                    "section": "Quảng cáo & Truyền thông",
+                    "summary": "IAB UK dự báo AI sẽ thúc đẩy 1/3 chi tiêu quảng cáo kỹ thuật số của Anh vào năm 2030 (khoảng 18 tỷ bảng Anh) khi các nhà quảng cáo thích ứng với những thay đổi trong tìm kiếm, nội dung và mua bán truyền thông."
+                  },
+                  {
+                    "title": "40% giám đốc từng nghĩ AI giúp tiết kiệm 20% chi phí, nhưng thực tế không như kỳ vọng",
+                    "url": "https://pitchbook.com/news/articles/40-of-executives-thought-ai-could-save-up-to-20-it-didnt-deliver",
+                    "section": "Doanh nghiệp & Hiệu quả đầu tư",
+                    "summary": "Báo cáo từ Bain & Company cho thấy khoảng cách giữa chi tiêu cho AI và hiệu quả năng suất thực tế đang khiến các giám đốc lo ngại. 40% doanh nghiệp theo dõi chi tiêu ghi nhận mức tiết kiệm chi phí dưới 10% từ các sáng kiến AI, dù trước đó kỳ vọng tiết kiệm tới 20%. Tuy nhiên, 90% doanh nghiệp vẫn có kế hoạch tăng ngân sách AI vào năm tới.",
+                    "source": "pitchbook.com"
+                  },
+                  {
+                    "section": "Tin tức Công nghệ & IPO",
+                    "summary": "Anthropic đã nộp đơn xin phát hành cổ phiếu lần đầu ra công chúng (IPO) bom tấn. Trong khi đó, Nvidia ra mắt mô hình giả lập thế giới mới cho robot và nền tảng thiết kế cho các nhà phát triển robot. Ngoài ra, nhóm an toàn AI 'Americans for Responsible Innovation' đã tung chiến dịch quảng cáo chỉ trích Hạ nghị sĩ Lori Trahan liên quan đến các nỗ lực lập pháp về AI.",
+                    "title": "Anthropic nộp đơn IPO bom tấn; Nvidia ra mắt mô hình giả lập robot mới",
+                    "url": "https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/06/01/ai-tech-brief-exclusive-ai-ad-campaigns-slam-trahan/",
+                    "source": "washingtonpost.com"
+                  },
+                  {
+                    "section": "Doanh nghiệp & Hiệu quả đầu tư",
+                    "summary": "Bain & Company chỉ ra lý do hàng đầu khiến các chương trình AI kém hiệu quả là do doanh nghiệp không thể truy cập dữ liệu của chính họ một cách đáng tin cậy, dù đã đầu tư hàng trăm tỷ USD vào hiện đại hóa dữ liệu. Lời khuyên đưa ra là doanh nghiệp nên bắt đầu với những dữ liệu sẵn có thay vì chờ đợi cấu trúc hóa toàn bộ dữ liệu.",
+                    "title": "Lý do hàng đầu khiến các chương trình AI của doanh nghiệp kém hiệu quả là vấn đề dữ liệu",
+                    "url": "https://www.insurancejournal.com/news/national/2026/06/01/871951.htm",
+                    "source": "insurancejournal.com"
+                  },
+                  {
+                    "url": "https://skift.com/insights/the-ai-rebuild-of-travel/",
+                    "title": "Báo cáo mới: AI đang tái định hình ngành du lịch",
+                    "summary": "Báo cáo mới từ Skift cho thấy công nghệ du lịch đang được tái cấu trúc theo thời gian thực nhờ AI, định hình lại cách khám phá, đặt chỗ và quản lý các chuyến đi thông qua các trợ lý AI và trải nghiệm tự trị (agentic).",
+                    "section": "Ứng dụng Ngành nghề",
+                    "source": "skift.com"
+                  }
+                ]
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "format",
+              "args": {
+                "template": "daily_ai_vn",
+                "headline": "Tin tức AI nổi bật hôm nay",
+                "items": [
+                  {
+                    "source": "marketingweek.com",
+                    "title": "AI dự kiến thúc đẩy 18 tỷ bảng Anh chi tiêu quảng cáo số tại Anh vào năm 2030",
+                    "url": "https://www.marketingweek.com/iab-uk-ai-ad-spend/",
+                    "section": "Quảng cáo & Truyền thông",
+                    "summary": "IAB UK dự báo AI sẽ thúc đẩy 1/3 chi tiêu quảng cáo kỹ thuật số của Anh vào năm 2030 (khoảng 18 tỷ bảng Anh) khi các nhà quảng cáo thích ứng với những thay đổi trong tìm kiếm, nội dung và mua bán truyền thông."
+                  },
+                  {
+                    "title": "40% giám đốc từng nghĩ AI giúp tiết kiệm 20% chi phí, nhưng thực tế không như kỳ vọng",
+                    "url": "https://pitchbook.com/news/articles/40-of-executives-thought-ai-could-save-up-to-20-it-didnt-deliver",
+                    "section": "Doanh nghiệp & Hiệu quả đầu tư",
+                    "summary": "Báo cáo từ Bain & Company cho thấy khoảng cách giữa chi tiêu cho AI và hiệu quả năng suất thực tế đang khiến các giám đốc lo ngại. 40% doanh nghiệp theo dõi chi tiêu ghi nhận mức tiết kiệm chi phí dưới 10% từ các sáng kiến AI, dù trước đó kỳ vọng tiết kiệm tới 20%. Tuy nhiên, 90% doanh nghiệp vẫn có kế hoạch tăng ngân sách AI vào năm tới.",
+                    "source": "pitchbook.com"
+                  },
+                  {
+                    "section": "Tin tức Công nghệ & IPO",
+                    "summary": "Anthropic đã nộp đơn xin phát hành cổ phiếu lần đầu ra công chúng (IPO) bom tấn. Trong khi đó, Nvidia ra mắt mô hình giả lập thế giới mới cho robot và nền tảng thiết kế cho các nhà phát triển robot. Ngoài ra, nhóm an toàn AI 'Americans for Responsible Innovation' đã tung chiến dịch quảng cáo chỉ trích Hạ nghị sĩ Lori Trahan liên quan đến các nỗ lực lập pháp về AI.",
+                    "title": "Anthropic nộp đơn IPO bom tấn; Nvidia ra mắt mô hình giả lập robot mới",
+                    "url": "https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/06/01/ai-tech-brief-exclusive-ai-ad-campaigns-slam-trahan/",
+                    "source": "washingtonpost.com"
+                  },
+                  {
+                    "section": "Doanh nghiệp & Hiệu quả đầu tư",
+                    "summary": "Bain & Company chỉ ra lý do hàng đầu khiến các chương trình AI kém hiệu quả là do doanh nghiệp không thể truy cập dữ liệu của chính họ một cách đáng tin cậy, dù đã đầu tư hàng trăm tỷ USD vào hiện đại hóa dữ liệu. Lời khuyên đưa ra là doanh nghiệp nên bắt đầu với những dữ liệu sẵn có thay vì chờ đợi cấu trúc hóa toàn bộ dữ liệu.",
+                    "title": "Lý do hàng đầu khiến các chương trình AI của doanh nghiệp kém hiệu quả là vấn đề dữ liệu",
+                    "url": "https://www.insurancejournal.com/news/national/2026/06/01/871951.htm",
+                    "source": "insurancejournal.com"
+                  },
+                  {
+                    "url": "https://skift.com/insights/the-ai-rebuild-of-travel/",
+                    "title": "Báo cáo mới: AI đang tái định hình ngành du lịch",
+                    "summary": "Báo cáo mới từ Skift cho thấy công nghệ du lịch đang được tái cấu trúc theo thời gian thực nhờ AI, định hình lại cách khám phá, đặt chỗ và quản lý các chuyến đi thông qua các trợ lý AI và trải nghiệm tự trị (agentic).",
+                    "section": "Ứng dụng Ngành nghề",
+                    "source": "skift.com"
+                  }
+                ]
+              },
+              "result": {
+                "tool": "render_digest",
+                "template": "daily_ai_vn",
+                "markdown": "**Tin tức AI nổi bật hôm nay**\n\n**Quảng cáo & Truyền thông**\n- IAB UK dự báo AI sẽ thúc đẩy 1/3 chi tiêu quảng cáo kỹ thuật số của Anh vào năm 2030 (khoảng 18 tỷ bảng Anh) khi các nhà quảng cáo thích ứng với những thay đổi trong tìm kiếm, nội dung và mua bán truyền thông. - [marketingweek.com](https://www.marketingweek.com/iab-uk-ai-ad-spend/)\n\n**Doanh nghiệp & Hiệu quả đầu tư**\n- Báo cáo từ Bain & Company cho thấy khoảng cách giữa chi tiêu cho AI và hiệu quả năng suất thực tế đang khiến các giám đốc lo ngại. 40% doanh nghiệp theo dõi chi tiêu ghi nhận mức tiết kiệm chi phí dưới 10% từ các sáng kiến AI, dù trước đó kỳ vọng tiết kiệm tới 20%. Tuy nhiên, ... - [pitchbook.com](https://pitchbook.com/news/articles/40-of-executives-thought-ai-could-save-up-to-20-it-didnt-deliver)\n- Bain & Company chỉ ra lý do hàng đầu khiến các chương trình AI kém hiệu quả là do doanh nghiệp không thể truy cập dữ liệu của chính họ một cách đáng tin cậy, dù đã đầu tư hàng trăm tỷ USD vào hiện đại hóa dữ liệu. Lời khuyên đưa ra là doanh nghiệp nên bắt đầu với những dữ liệu... - [insurancejournal.com](https://www.insurancejournal.com/news/national/2026/06/01/871951.htm)\n\n**Tin tức Công nghệ & IPO**\n- Anthropic đã nộp đơn xin phát hành cổ phiếu lần đầu ra công chúng (IPO) bom tấn. Trong khi đó, Nvidia ra mắt mô hình giả lập thế giới mới cho robot và nền tảng thiết kế cho các nhà phát triển robot. Ngoài ra, nhóm an toàn AI 'Americans for Responsible Innovation' đã tung chiến... - [washingtonpost.com](https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/06/01/ai-tech-brief-exclusive-ai-ad-campaigns-slam-trahan/)\n\n**Ứng dụng Ngành nghề**\n- Báo cáo mới từ Skift cho thấy công nghệ du lịch đang được tái cấu trúc theo thời gian thực nhờ AI, định hình lại cách khám phá, đặt chỗ và quản lý các chuyến đi thông qua các trợ lý AI và trải nghiệm tự trị (agentic). - [skift.com](https://skift.com/insights/the-ai-rebuild-of-travel/)\n",
+                "item_count": 5
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "assistant_text": "Dưới đây là tổng hợp các tin tức nổi bật về trí tuệ nhân tạo (AI) trong ngày hôm nay:\n\n### **Quảng cáo & Truyền thông**\n* **AI dự kiến thúc đẩy 18 tỷ bảng Anh chi tiêu quảng cáo số tại Anh vào năm 2030:** IAB UK dự báo AI sẽ thúc đẩy 1/3 chi tiêu quảng cáo kỹ thuật số của Anh vào năm 2030 (khoảng 18 tỷ bảng Anh) khi các nhà quảng cáo thích ứng với những thay đổi trong tìm kiếm, nội dung và mua bán truyền thông. — [marketingweek.com](https://www.marketingweek.com/iab-uk-ai-ad-spend/)\n\n### **Doanh nghiệp & Hiệu quả đầu tư**\n* **Hiệu quả thực tế của AI chưa đạt kỳ vọng của doanh nghiệp:** Báo cáo từ Bain & Company cho thấy khoảng cách giữa chi tiêu cho AI và hiệu quả năng suất thực tế đang khiến các giám đốc lo ngại. 40% doanh nghiệp theo dõi chi tiêu ghi nhận mức tiết kiệm chi phí dưới 10% từ các sáng kiến AI, dù trước đó kỳ vọng tiết kiệm tới 20%. Tuy nhiên, 90% doanh nghiệp vẫn có kế hoạch tăng ngân sách AI vào năm tới. — [pitchbook.com](https://pitchbook.com/news/articles/40-of-executives-thought-ai-could-save-up-to-20-it-didnt-deliver)\n* **Vấn đề dữ liệu là rào cản lớn nhất:** Bain & Company chỉ ra lý do hàng đầu khiến các chương trình AI kém hiệu quả là do doanh nghiệp không thể truy cập dữ liệu của chính họ một cách đáng tin cậy, dù đã đầu tư hàng trăm tỷ USD vào hiện đại hóa dữ liệu. Lời khuyên đưa ra là doanh nghiệp nên bắt đầu với những dữ liệu sẵn có thay vì chờ đợi cấu trúc hóa toàn bộ dữ liệu. — [insurancejournal.com](https://www.insurancejournal.com/news/national/2026/06/01/871951.htm)\n\n### **Tin tức Công nghệ & IPO**\n* **Anthropic nộp đơn IPO bom tấn & Nvidia ra mắt mô hình robot mới:** Anthropic đã nộp đơn xin phát hành cổ phiếu lần đầu ra công chúng (IPO) bom tấn. Trong khi đó, Nvidia ra mắt mô hình giả lập thế giới mới cho robot và nền tảng thiết kế cho các nhà phát triển robot. Ngoài ra, nhóm an toàn AI \"Americans for Responsible Innovation\" đã tung chiến dịch quảng cáo chỉ trích Hạ nghị sĩ Lori Trahan liên quan đến các nỗ lực lập pháp về AI. — [washingtonpost.com](https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/06/01/ai-tech-brief-exclusive-ai-ad-campaigns-slam-trahan/)\n\n### **Ứng dụng Ngành nghề**\n* **AI đang tái định hình ngành du lịch:** Báo cáo mới từ Skift cho thấy công nghệ du lịch đang được tái cấu trúc theo thời gian thực nhờ AI, định hình lại cách khám phá, đặt chỗ và quản lý các chuyến đi thông qua các trợ lý AI và trải nghiệm tự trị (agentic). — [skift.com](https://skift.com/insights/the-ai-rebuild-of-travel/)",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "topic": "news",
+            "timeframe": "day",
+            "query": "AI"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "AI",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "AI expected to drive £18bn of UK digital ad spend by 2030 - Marketing Week",
+                "url": "https://www.marketingweek.com/iab-uk-ai-ad-spend/",
+                "source": "marketingweek.com",
+                "summary": "# AI expected to drive £18bn of UK digital ad spend by 2030. IAB UK forecasts AI will drive one-third of UK digital ad spend by 2030 as advertisers adapt to changes in search, content and media buying. One-third (32%) of UK digital ad spend, equivalent to around £18bn, will be AI-driven by 2030, according to new forecasts from IAB UK. According to ‘The State of AI in Advertising: Charting the Shift from Automation to Autonomy, ‘ AI is expected to influence ad spend across four key areas– content creation, zero-click search, agentic trading and agentic commerce. To estimate the likely scale of change, IAB UK developed a series of ‘AI overlays’ that estimate the proportion of media spend by channel that is ‘AI-driven’, defined as a media buying and delivery decision made by an AI-powered algorithm. IAB UK forecasts most of the growth will come from the adoption of AI buying tools in search, such as Google’s AI Max and PMax; social, including Meta’s Advantage+; and display advertising through agentic programmatic buying.",
+                "score": 0.3331999
+              },
+              {
+                "title": "40% of executives thought AI could save up to 20%. It didn’t deliver. - PitchBook",
+                "url": "https://pitchbook.com/news/articles/40-of-executives-thought-ai-could-save-up-to-20-it-didnt-deliver",
+                "source": "pitchbook.com",
+                "summary": "## The gap between AI spending and productivity gains “should be making executives uncomfortable,” a Bain report found. Corporates are beefing up their AI budgets but seeing lackluster productivity gains, according to the latest Bain & Company report. Bain’s Automation and AI Pathfinder Survey 2026, which had 951 respondents, found that 40% of the companies that tracked their spending recorded cost savings of less than 10% from their AI initiatives. Still, 90% of those surveyed whose AI investments underdelivered plan to increase their AI budgets next year. As compute and usage costs have risen dramatically, executives and shareholders are taking a closer look at the returns that those investments have brought so far. A PitchBook analysis of 186 AI-related questions on B2C earnings calls found that 90% were probing and investigative in tone, and that ROI and financial returns have overtaken product roadmaps as the dominant focus. Employees’ use of AI tools can range from coding assistants to AI-generated research to organizing unstructured databases.",
+                "score": 0.26990628
+              },
+              {
+                "title": "AI & Tech Brief: Exclusive | AI ad campaigns slam Trahan - The Washington Post",
+                "url": "https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/06/01/ai-tech-brief-exclusive-ai-ad-campaigns-slam-trahan/",
+                "source": "washingtonpost.com",
+                "summary": "AI & Tech Brief from WP Intelligence. # AI & Tech Brief: Exclusive | AI ad campaigns slam Trahan. Plus, Anthropic files for a blockbuster initial public offering. Make us preferred on Google. Sign up here to get this newsletter in your inbox. * **Exclusive:** AI safety group Americans for Responsible Innovation rolls out a six-figure ad campaign this week attacking Rep. Lori Trahan (D-Massachusetts), arguing that she’s “taking the side” of AI oligarchs in her bipartisan legislative efforts. * The AI safety community doesn’t want to hand power of AI regulation to President Donald Trump’s administration now that states are passing more rigorous AI laws — and the California and New York attorneys general are challenging big AI companies. * Nvidia is rolling out a new “world model” simulator for robots and a new design platform for robot developers. In doing so, the company is running the same business playbook it did to become so dominant in the chip market.",
+                "score": 0.23527569
+              },
+              {
+                "title": "AI Savings Misses ‘Should Be Making Executives Uncomfortable,’ Bain Says - Insurance Journal",
+                "url": "https://www.insurancejournal.com/news/national/2026/06/01/871951.htm",
+                "source": "insurancejournal.com",
+                "summary": "The missed targets “should be making executives uncomfortable,” especially since many of them are approving increased spending for artificial intelligence on the basis of expected savings, the consulting firm said in a report shared exclusively with Bloomberg News. While some companies are funding fresh investment in generative and agentic AI with realized savings, the largest share (44%) cited targeted savings among their top sources of funding for the next wave of outlays, according to the report. “Despite a decade of investments in data modernization running well into hundreds of billions of dollars globally, the No. 1 reason AI programs underperform is that companies cannot reliably get access to their own data,” Bain said. Its prescription: Instead of waiting to structure all of their data to make it ingestible by AI, companies should start with what’s available to feed into the models — and then use AI to help sort out how to structure the rest.",
+                "score": 0.22715242
+              },
+              {
+                "title": "New Report: The AI Rebuild of Travel - Skift",
+                "url": "https://skift.com/insights/the-ai-rebuild-of-travel/",
+                "source": "skift.com",
+                "summary": "# New Report: The AI Rebuild of Travel. Travel technology is being rebuilt in real time as AI begins to shape how trips are discovered, booked, and managed. And systems built for websites and manual workflows are struggling to keep pace with a more connected, autonomous future. What once operated as a predictable digital journey is becoming an AI-mediated ecosystem powered by real-time data, interoperability, and increasingly intelligent systems. Skift Studio spoke with 10 senior technology, product, and digital leaders across airlines, hospitality companies, travel platforms, and technology providers to understand how the industry is preparing. One thing is clear: the next era of travel will be defined by infrastructure as much as interface. **Download the report to learn:**. * How AI assistants and agentic experiences are reshaping travel discovery and booking. * Why trust, governance, and identity are becoming central to AI-powered travel. * How airlines, hotels, and platforms are preparing for a more autonomous future.",
+                "score": 0.20429464
+              }
+            ]
+          }
+        },
+        {
+          "tool": "format",
+          "args": {
+            "template": "daily_ai_vn",
+            "headline": "Tin tức AI nổi bật hôm nay",
+            "items": [
+              {
+                "source": "marketingweek.com",
+                "title": "AI dự kiến thúc đẩy 18 tỷ bảng Anh chi tiêu quảng cáo số tại Anh vào năm 2030",
+                "url": "https://www.marketingweek.com/iab-uk-ai-ad-spend/",
+                "section": "Quảng cáo & Truyền thông",
+                "summary": "IAB UK dự báo AI sẽ thúc đẩy 1/3 chi tiêu quảng cáo kỹ thuật số của Anh vào năm 2030 (khoảng 18 tỷ bảng Anh) khi các nhà quảng cáo thích ứng với những thay đổi trong tìm kiếm, nội dung và mua bán truyền thông."
+              },
+              {
+                "title": "40% giám đốc từng nghĩ AI giúp tiết kiệm 20% chi phí, nhưng thực tế không như kỳ vọng",
+                "url": "https://pitchbook.com/news/articles/40-of-executives-thought-ai-could-save-up-to-20-it-didnt-deliver",
+                "section": "Doanh nghiệp & Hiệu quả đầu tư",
+                "summary": "Báo cáo từ Bain & Company cho thấy khoảng cách giữa chi tiêu cho AI và hiệu quả năng suất thực tế đang khiến các giám đốc lo ngại. 40% doanh nghiệp theo dõi chi tiêu ghi nhận mức tiết kiệm chi phí dưới 10% từ các sáng kiến AI, dù trước đó kỳ vọng tiết kiệm tới 20%. Tuy nhiên, 90% doanh nghiệp vẫn có kế hoạch tăng ngân sách AI vào năm tới.",
+                "source": "pitchbook.com"
+              },
+              {
+                "section": "Tin tức Công nghệ & IPO",
+                "summary": "Anthropic đã nộp đơn xin phát hành cổ phiếu lần đầu ra công chúng (IPO) bom tấn. Trong khi đó, Nvidia ra mắt mô hình giả lập thế giới mới cho robot và nền tảng thiết kế cho các nhà phát triển robot. Ngoài ra, nhóm an toàn AI 'Americans for Responsible Innovation' đã tung chiến dịch quảng cáo chỉ trích Hạ nghị sĩ Lori Trahan liên quan đến các nỗ lực lập pháp về AI.",
+                "title": "Anthropic nộp đơn IPO bom tấn; Nvidia ra mắt mô hình giả lập robot mới",
+                "url": "https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/06/01/ai-tech-brief-exclusive-ai-ad-campaigns-slam-trahan/",
+                "source": "washingtonpost.com"
+              },
+              {
+                "section": "Doanh nghiệp & Hiệu quả đầu tư",
+                "summary": "Bain & Company chỉ ra lý do hàng đầu khiến các chương trình AI kém hiệu quả là do doanh nghiệp không thể truy cập dữ liệu của chính họ một cách đáng tin cậy, dù đã đầu tư hàng trăm tỷ USD vào hiện đại hóa dữ liệu. Lời khuyên đưa ra là doanh nghiệp nên bắt đầu với những dữ liệu sẵn có thay vì chờ đợi cấu trúc hóa toàn bộ dữ liệu.",
+                "title": "Lý do hàng đầu khiến các chương trình AI của doanh nghiệp kém hiệu quả là vấn đề dữ liệu",
+                "url": "https://www.insurancejournal.com/news/national/2026/06/01/871951.htm",
+                "source": "insurancejournal.com"
+              },
+              {
+                "url": "https://skift.com/insights/the-ai-rebuild-of-travel/",
+                "title": "Báo cáo mới: AI đang tái định hình ngành du lịch",
+                "summary": "Báo cáo mới từ Skift cho thấy công nghệ du lịch đang được tái cấu trúc theo thời gian thực nhờ AI, định hình lại cách khám phá, đặt chỗ và quản lý các chuyến đi thông qua các trợ lý AI và trải nghiệm tự trị (agentic).",
+                "section": "Ứng dụng Ngành nghề",
+                "source": "skift.com"
+              }
+            ]
+          },
+          "result": {
+            "tool": "render_digest",
+            "template": "daily_ai_vn",
+            "markdown": "**Tin tức AI nổi bật hôm nay**\n\n**Quảng cáo & Truyền thông**\n- IAB UK dự báo AI sẽ thúc đẩy 1/3 chi tiêu quảng cáo kỹ thuật số của Anh vào năm 2030 (khoảng 18 tỷ bảng Anh) khi các nhà quảng cáo thích ứng với những thay đổi trong tìm kiếm, nội dung và mua bán truyền thông. - [marketingweek.com](https://www.marketingweek.com/iab-uk-ai-ad-spend/)\n\n**Doanh nghiệp & Hiệu quả đầu tư**\n- Báo cáo từ Bain & Company cho thấy khoảng cách giữa chi tiêu cho AI và hiệu quả năng suất thực tế đang khiến các giám đốc lo ngại. 40% doanh nghiệp theo dõi chi tiêu ghi nhận mức tiết kiệm chi phí dưới 10% từ các sáng kiến AI, dù trước đó kỳ vọng tiết kiệm tới 20%. Tuy nhiên, ... - [pitchbook.com](https://pitchbook.com/news/articles/40-of-executives-thought-ai-could-save-up-to-20-it-didnt-deliver)\n- Bain & Company chỉ ra lý do hàng đầu khiến các chương trình AI kém hiệu quả là do doanh nghiệp không thể truy cập dữ liệu của chính họ một cách đáng tin cậy, dù đã đầu tư hàng trăm tỷ USD vào hiện đại hóa dữ liệu. Lời khuyên đưa ra là doanh nghiệp nên bắt đầu với những dữ liệu... - [insurancejournal.com](https://www.insurancejournal.com/news/national/2026/06/01/871951.htm)\n\n**Tin tức Công nghệ & IPO**\n- Anthropic đã nộp đơn xin phát hành cổ phiếu lần đầu ra công chúng (IPO) bom tấn. Trong khi đó, Nvidia ra mắt mô hình giả lập thế giới mới cho robot và nền tảng thiết kế cho các nhà phát triển robot. Ngoài ra, nhóm an toàn AI 'Americans for Responsible Innovation' đã tung chiến... - [washingtonpost.com](https://www.washingtonpost.com/wp-intelligence/ai-tech-brief/2026/06/01/ai-tech-brief-exclusive-ai-ad-campaigns-slam-trahan/)\n\n**Ứng dụng Ngành nghề**\n- Báo cáo mới từ Skift cho thấy công nghệ du lịch đang được tái cấu trúc theo thời gian thực nhờ AI, định hình lại cách khám phá, đặt chỗ và quản lý các chuyến đi thông qua các trợ lý AI và trải nghiệm tự trị (agentic). - [skift.com](https://skift.com/insights/the-ai-rebuild-of-travel/)\n",
+            "item_count": 5
+          }
+        }
+      ],
+      "ended_at": "2026-06-02T14:30:29"
+    }
+  ]
+}

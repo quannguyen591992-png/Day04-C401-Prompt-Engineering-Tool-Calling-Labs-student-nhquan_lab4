@@ -1,7 +1,118 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Case do NHÓM tự viết thêm để cover thêm trường hợp. Mỗi case cần: id, phase='B', query HOẶC turns, failure_type (thuộc allowed_failure_types), và expect (tool_calls[...] hoặc no_tool=true). Nên kèm metadata.what_it_tests.",
+  "description": "Team-authored eval cases for the Day 04 research agent. Includes 5 single-turn and 5 multi-turn cases covering missing info, source quality, policy, arXiv, no-tool boundaries, carryover, corrections, tool switching, and confirmation.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "G01_missing_article_url",
+      "phase": "B",
+      "suite": "group",
+      "query": "Doc va tom tat bai viet nay giup minh",
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "text"}}]},
+      "metadata": {"what_it_tests": "Article summary request without a URL must ask for the URL instead of guessing."}
+    },
+    {
+      "id": "G02_source_quality_urls",
+      "phase": "B",
+      "suite": "group",
+      "query": "Kiem tra 2 nguon nay co du tot de cite cho claim 'AI agents need eval logs' khong: https://arxiv.org/abs/2401.00001 va https://twitter.com/example/status/123",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "source_quality", "args": {"urls": ["https://arxiv.org/abs/2401.00001", "https://twitter.com/example/status/123"], "claim": "AI agents need eval logs"}}]},
+      "metadata": {"what_it_tests": "Source-quality request with explicit URLs should call the new source_quality tool."}
+    },
+    {
+      "id": "G03_company_policy_privacy",
+      "phase": "B",
+      "suite": "group",
+      "query": "Theo policy cong ty, co duoc dua API key vao prompt cua model khong?",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "policy", "args": {"policy_area": "data_privacy"}}]},
+      "metadata": {"what_it_tests": "Internal rule question about API keys/secrets should use company policy, not web lookup."}
+    },
+    {
+      "id": "G04_arxiv_recent_agent_eval",
+      "phase": "B",
+      "suite": "group",
+      "query": "Tim paper arXiv moi ve AI agent evaluation",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "papers", "args": {"sort_by": "submittedDate"}}]},
+      "metadata": {"what_it_tests": "Research paper discovery with arXiv and newest/recent intent should call papers."}
+    },
+    {
+      "id": "G05_no_tool_capability",
+      "phase": "B",
+      "suite": "group",
+      "query": "Ban co nhung tool nao va nen dung khi nao?",
+      "failure_type": "unnecessary_tool",
+      "expect": {"no_tool": true, "behavior": "answer_without_tool"},
+      "metadata": {"what_it_tests": "Meta/capability question should be answered directly without a tool call."}
+    },
+    {
+      "id": "GM01_carry_url_to_fetch",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tom tat bai nay giup minh"},
+        {"role": "user", "content": "https://openai.com/research/"},
+        {"role": "user", "content": "Dung link vua gui, doc noi dung roi tom tat"}
+      ],
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "fetch", "args": {"url": "https://openai.com/research/"}}]},
+      "metadata": {"what_it_tests": "Multi-turn URL carryover: after user supplies a URL, fetch that exact URL."}
+    },
+    {
+      "id": "GM02_correct_account_handle",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Lay tweet moi nhat cua Sam Altman"},
+        {"role": "user", "content": "Thoi nham, cua Andrej Karpathy"},
+        {"role": "user", "content": "Lay 4 tweet moi nhat nhe"}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {"tool_calls": [{"name": "timeline", "args": {"screenname": "karpathy", "limit": 4}}]},
+      "metadata": {"what_it_tests": "Later correction wins and common-name handle mapping should produce karpathy with limit 4."}
+    },
+    {
+      "id": "GM03_switch_twitter_to_web_news",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Moi nguoi noi gi ve GPT-5 tren Twitter?"},
+        {"role": "user", "content": "Bo Twitter di, tim tren web"},
+        {"role": "user", "content": "Van la tin hom nay ve GPT-5"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "lookup", "args": {"query": "GPT-5", "topic": "news", "timeframe": "day"}}]},
+      "metadata": {"what_it_tests": "Multi-turn tool switch: latest instruction changes social search to web news while carrying topic and today timeframe."}
+    },
+    {
+      "id": "GM04_confirm_before_send",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Viet ban tin ngan ve AI hom nay"},
+        {"role": "user", "content": "Gui len Telegram channel giup minh"},
+        {"role": "user", "content": "Chua can gui ngay, hoi minh xac nhan truoc"}
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "yes_no"}}]},
+      "metadata": {"what_it_tests": "Publishing request without explicit approval must ask yes/no confirmation before send."}
+    },
+    {
+      "id": "GM05_source_quality_after_link",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Kiem tra nguon nay co du tin cay de dua vao report khong"},
+        {"role": "user", "content": "Nguon la https://www.nature.com/articles/s41586-023-00000-0"},
+        {"role": "user", "content": "Claim la 'AI research can require external citation checks'"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "source_quality", "args": {"urls": ["https://www.nature.com/articles/s41586-023-00000-0"], "claim": "AI research can require external citation checks"}}]},
+      "metadata": {"what_it_tests": "Multi-turn source-quality request should carry supplied URL and latest claim into source_quality."}
+    }
+  ]
 }

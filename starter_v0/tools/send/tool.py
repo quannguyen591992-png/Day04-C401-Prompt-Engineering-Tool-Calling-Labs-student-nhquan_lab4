@@ -5,7 +5,7 @@ from typing import Any
 
 import requests
 
-from tools._shared import TIMEOUT, err
+from tools._shared import TIMEOUT, err, verify_ssl
 
 
 def send_telegram(text: str = "", confirmed: bool = False) -> dict[str, Any]:
@@ -24,6 +24,7 @@ def send_telegram(text: str = "", confirmed: bool = False) -> dict[str, Any]:
             f"https://api.telegram.org/bot{token}/sendMessage",
             json={"chat_id": chat_id, "text": text, "parse_mode": "Markdown"},
             timeout=TIMEOUT,
+            verify=verify_ssl(),
         )
         response.raise_for_status()
         return {"tool": "send_telegram", "status": "sent"}

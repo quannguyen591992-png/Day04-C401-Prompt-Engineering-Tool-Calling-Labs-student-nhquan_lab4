@@ -77,6 +77,53 @@ def assistant_tool_message(response_text: str | None, calls: list[ToolCall]) -> 
     }
 
 
+def clean_assistant_text(text: str | None) -> str:
+    text = text or ""
+    marker = "TOOL_CALLS_JSON:"
+    if marker in text:
+        text = text.split(marker, 1)[0].rstrip()
+    if text.strip() == "I will call the selected tool(s).":
+        return ""
+    return text
+
+
+def fallback_text_from_tool_events(events: list[dict[str, Any]]) -> str:
+    if not events:
+        return ""
+
+    last_result = events[-1].get("result", {})
+    if not isinstance(last_result, dict):
+        return ""
+
+    markdown = last_result.get("markdown")
+    if isinstance(markdown, str) and markdown.strip():
+        return markdown.strip()
+
+    items = last_result.get("items")
+    if isinstance(items, list) and items:
+        lines: list[str] = []
+        for item in items[:5]:
+            if not isinstance(item, dict):
+                continue
+            title = item.get("title") or item.get("source") or "Source"
+            summary = item.get("summary") or ""
+            url = item.get("url") or ""
+            line = f"- **{title}**"
+            if summary:
+                line += f": {str(summary).strip()[:500]}"
+            if url:
+                line += f" ({url})"
+            lines.append(line)
+        if lines:
+            return "\n".join(lines)
+
+    status = last_result.get("status")
+    if status:
+        return f"Tool result status: {status}"
+
+    return ""
+
+
 def run_model_tool_loop(
     *,
     provider: Any,
@@ -100,10 +147,13 @@ def run_model_tool_loop(
         }
 
         if not calls:
+            assistant_text = clean_assistant_text(response.text)
+            if not assistant_text:
+                assistant_text = fallback_text_from_tool_events(all_tool_events)
             rounds.append(round_record)
             return {
                 "status": "answered",
-                "assistant_text": response.text or "",
+                "assistant_text": assistant_text,
                 "rounds": rounds,
                 "tool_events": all_tool_events,
             }
@@ -112,7 +162,6 @@ def run_model_tool_loop(
         non_clarification_events: list[dict[str, Any]] = []
 
         for call in calls:
-            print(f"🔧 {call.name}({json.dumps(call.args, ensure_ascii=False, sort_keys=True)})")
             event = execute_tool_call(call)
             round_record["tool_results"].append(event)
             all_tool_events.append(event)

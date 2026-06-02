@@ -1,0 +1,16 @@
+{
+  "transcript_id": "v3_gemini_20260602T144646836770",
+  "version": "v3",
+  "artifact_version": "v3+p5fb520395e98+tac39d0812732",
+  "prompt_hash": "5fb520395e987781867c5331d9e30475b7bbe02ff6502658117cc45692add106",
+  "tools_hash": "ac39d0812732f3a5f70a0e77cae6bac9ea16c1dcb2c886dcbb232a7a386eeab5",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "system_prompt": "D:\\CongViec\\AI\\day 4\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\CongViec\\AI\\day 4\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-06-02T14:46:46",
+  "updated_at": "2026-06-02T14:46:46",
+  "turns": []
+}

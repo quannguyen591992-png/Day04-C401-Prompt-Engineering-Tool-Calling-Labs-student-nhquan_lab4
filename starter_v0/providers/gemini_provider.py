@@ -105,7 +105,18 @@ class GeminiProvider:
         if declarations:
             config_kwargs["tools"] = [types.Tool(function_declarations=declarations)]
 
-        client = genai.Client(api_key=api_key)
+        http_options = None
+        if os.getenv("GEMINI_DISABLE_SSL_VERIFY", "").strip().lower() in {"1", "true", "yes"}:
+            import httpx
+
+            http_options = types.HttpOptions(
+                clientArgs={"verify": False},
+                asyncClientArgs={"verify": False},
+                httpxClient=httpx.Client(verify=False),
+                httpxAsyncClient=httpx.AsyncClient(verify=False),
+            )
+
+        client = genai.Client(api_key=api_key, http_options=http_options)
         resp = client.models.generate_content(
             model=model or self.default_model,
             contents=contents,

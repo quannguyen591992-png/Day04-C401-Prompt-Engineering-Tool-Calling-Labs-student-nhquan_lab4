@@ -5,7 +5,7 @@ from typing import Any
 
 import requests
 
-from tools._shared import TIMEOUT, domain, err
+from tools._shared import TIMEOUT, domain, err, verify_ssl
 
 
 def web_search(query: str = "", topic: str = "general", timeframe: str | None = "week", max_results: int = 5) -> dict[str, Any]:
@@ -21,6 +21,7 @@ def web_search(query: str = "", topic: str = "general", timeframe: str | None = 
             json=body,
             headers={"Authorization": f"Bearer {key}"},
             timeout=TIMEOUT,
+            verify=verify_ssl(),
         )
         response.raise_for_status()
         data = response.json()

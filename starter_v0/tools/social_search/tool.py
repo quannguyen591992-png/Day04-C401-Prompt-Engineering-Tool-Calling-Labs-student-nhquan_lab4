@@ -5,7 +5,7 @@ from typing import Any
 
 import requests
 
-from tools._shared import TIMEOUT, err
+from tools._shared import TIMEOUT, err, verify_ssl
 
 
 def _twitter_get(path: str, params: dict[str, Any]) -> dict[str, Any]:
@@ -18,6 +18,7 @@ def _twitter_get(path: str, params: dict[str, Any]) -> dict[str, Any]:
         params=params,
         headers={"x-rapidapi-key": key, "x-rapidapi-host": host},
         timeout=TIMEOUT,
+        verify=verify_ssl(),
     )
     response.raise_for_status()
     return response.json()

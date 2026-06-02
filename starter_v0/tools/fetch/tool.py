@@ -5,7 +5,7 @@ from typing import Any
 
 import requests
 
-from tools._shared import TIMEOUT, domain, err
+from tools._shared import TIMEOUT, domain, err, verify_ssl
 
 
 def read_url(url: str = "") -> dict[str, Any]:
@@ -18,6 +18,7 @@ def read_url(url: str = "") -> dict[str, Any]:
             json={"url": url, "formats": ["markdown"]},
             headers={"Authorization": f"Bearer {key}"},
             timeout=60,
+            verify=verify_ssl(),
         )
         response.raise_for_status()
         data = response.json().get("data", {})

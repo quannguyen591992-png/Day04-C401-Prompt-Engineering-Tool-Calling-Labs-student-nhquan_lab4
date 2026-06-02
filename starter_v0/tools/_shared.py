@@ -11,6 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 TIMEOUT = 30
 
 
+def verify_ssl() -> bool:
+    import os
+
+    return os.getenv("REQUESTS_DISABLE_SSL_VERIFY", "").strip().lower() not in {"1", "true", "yes"}
+
+
 def err(tool: str, exc: Exception) -> dict[str, Any]:
     return {"tool": tool, "error": type(exc).__name__, "message": str(exc)}
 
